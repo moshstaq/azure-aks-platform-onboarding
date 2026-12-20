@@ -164,17 +164,17 @@ This is acceptable for manual sessions but must be solved before CI/CD automatio
 
 > These change on every AKS redeploy. Always retrieve from `terraform output` at the start of each session.
 
-| Resource                    | Value                                           |
-| --------------------------- | ----------------------------------------------- |
-| App Gateway Public IP       | `20.1.135.148`                                  |
-| AKS Cluster                 | `aks-app-dev` (rg-app-dev)                      |
-| Key Vault                   | `kv-aks-appdev`                                 |
-| ACR                         | `acraksplatform.azurecr.io`                     |
-| Workload Identity Client ID | `c16bcce0-6550-44b0-86b8-4c8e063b9597`          |
-| Kubelet Identity Object ID  | `6a4b8528-b0eb-4201-9e6b-a76ff5203a02`          |
-| AGIC Identity Client ID     | retrieve from `terraform output agic_client_id` |
-| Tenant ID                   | `5be5dc5e-baf8-4a95-998d-1bd76c3aa0eb`          |
-| Subscription ID             | `d277e2ff-ef0c-495f-92de-938e9c7fb6ff`          |
+| Resource                    | Value / how to retrieve                                                                            |
+| --------------------------- | -------------------------------------------------------------------------------------------------- |
+| App Gateway Public IP       | `20.1.135.148`                                                                                     |
+| AKS Cluster                 | `aks-app-dev` (rg-app-dev)                                                                         |
+| Key Vault                   | `kv-aks-appdev`                                                                                    |
+| ACR                         | `acraksplatform.azurecr.io`                                                                        |
+| Workload Identity Client ID | `az identity show -n mi-aks-nginx-demo -g rg-app-dev --query clientId -o tsv`                      |
+| Kubelet Identity Object ID  | `az aks show -n aks-app-dev -g rg-app-dev --query identityProfile.kubeletidentity.objectId -o tsv` |
+| AGIC Identity Client ID     | retrieve from `terraform output agic_client_id`                                                    |
+| Tenant ID                   | `az account show --query tenantId -o tsv`                                                          |
+| Subscription ID             | `az account show --query id -o tsv`                                                                |
 
 ---
 
