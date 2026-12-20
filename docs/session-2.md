@@ -164,7 +164,7 @@ This is acceptable for manual sessions but must be solved before CI/CD automatio
 
 > These change on every AKS redeploy. Always retrieve from `terraform output` at the start of each session.
 
-| Resource                    | Value                                                                                              |
+| Resource                    | Value / how to retrieve                                                                            |
 | --------------------------- | -------------------------------------------------------------------------------------------------- |
 | App Gateway Public IP       | `20.1.135.148`                                                                                     |
 | AKS Cluster                 | `aks-app-dev` (rg-app-dev)                                                                         |
@@ -173,7 +173,7 @@ This is acceptable for manual sessions but must be solved before CI/CD automatio
 | Workload Identity Client ID | `az identity show -n mi-aks-nginx-demo -g rg-app-dev --query clientId -o tsv`                      |
 | Kubelet Identity Object ID  | `az aks show -n aks-app-dev -g rg-app-dev --query identityProfile.kubeletidentity.objectId -o tsv` |
 | AGIC Identity Client ID     | retrieve from `terraform output agic_client_id`                                                    |
-| Tenant ID                   | `az account show`                                                                                  |
+| Tenant ID                   | `az account show --query tenantId -o tsv`                                                          |
 | Subscription ID             | `az account show --query id -o tsv`                                                                |
 
 ---
