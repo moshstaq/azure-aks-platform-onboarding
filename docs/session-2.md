@@ -164,17 +164,17 @@ This is acceptable for manual sessions but must be solved before CI/CD automatio
 
 > These change on every AKS redeploy. Always retrieve from `terraform output` at the start of each session.
 
-| Resource                    |
-| --------------------------- |
-| App Gateway Public IP       |
-| AKS Cluster                 |
-| Key Vault                   |
-| ACR                         |
-| Workload Identity Client ID |
-| Kubelet Identity Object ID  |
-| AGIC Identity Client ID     |
-| Tenant ID                   |
-| Subscription ID             |
+| Resource                    | Value                                                                                              |
+| --------------------------- | -------------------------------------------------------------------------------------------------- |
+| App Gateway Public IP       | `20.1.135.148`                                                                                     |
+| AKS Cluster                 | `aks-app-dev` (rg-app-dev)                                                                         |
+| Key Vault                   | `kv-aks-appdev`                                                                                    |
+| ACR                         | `acraksplatform.azurecr.io`                                                                        |
+| Workload Identity Client ID | `az identity show -n mi-aks-nginx-demo -g rg-app-dev --query clientId -o tsv`                      |
+| Kubelet Identity Object ID  | `az aks show -n aks-app-dev -g rg-app-dev --query identityProfile.kubeletidentity.objectId -o tsv` |
+| AGIC Identity Client ID     | retrieve from `terraform output agic_client_id`                                                    |
+| Tenant ID                   | `az account show`                                                                                  |
+| Subscription ID             | `az account show --query id -o tsv`                                                                |
 
 ---
 

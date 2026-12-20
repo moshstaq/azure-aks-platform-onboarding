@@ -167,7 +167,7 @@ For this project the path-filtered trigger is the right next step. It keeps the 
 
 ### Permissions Granted to GitHub Actions Service Principal
 
-The following role assignments were added to the GitHub Actions SP (`a814055a-7ff5-411d-9c31-fa4cdd2f06e1`) during this session:
+The following role assignments were added to the GitHub Actions SP (`github-actions-sp-object-id`) during this session:
 
 | Role                      | Scope              | Purpose                             |
 | ------------------------- | ------------------ | ----------------------------------- |
